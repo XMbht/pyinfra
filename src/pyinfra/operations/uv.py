@@ -335,7 +335,9 @@ def venv(
             cmd_list.extend(["--python", QuoteString(python)])
         cmd_list.extend(
             QuoteString(e)
-            for e in ((extra_args or []) if not isinstance(extra_args, str) else [extra_args])
+            for e in (
+                shlex.split(extra_args) if isinstance(extra_args, str) else (extra_args or [])
+            )
         )
         cmd_list.append(QuoteString(path))
         yield StringCommand(*cmd_list)

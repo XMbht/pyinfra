@@ -1,0 +1,11 @@
+{
+    "args": ["/somewhere/useful/.venv"],
+    "kwargs": {
+        "present": true,
+        "extra_args": "--offline --no-cache"
+    },
+    "facts": {
+        "files.File": {"path=/somewhere/useful/.venv/bin/activate": null}
+    },
+    "commands": ["uv venv --offline --no-cache /somewhere/useful/.venv"]
+}
